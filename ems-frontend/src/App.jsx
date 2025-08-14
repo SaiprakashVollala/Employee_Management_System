@@ -1,50 +1,33 @@
+import FooterComponent from './components/FooterComponent.jsx';
+import HeaderComponent from './components/HeaderComponent.jsx';
+import ListEmployeeComponent from './components/ListEmployeeComponent.jsx';
+import EmployeeComponent from './components/EmployeeComponent.jsx';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
-import './App.css'
-import FooterComponent from './components/FooterComponent'
-import HeaderComponent from './components/HeaderComponent'
-import ListEmployeeComponent from './components/ListEmployeeComponent'
-import HelloWorld from './HelloWorld'
-import {BrowserRouter,Routes,Route} from 'react-router-dom'  
-import Greeting from './Greeting.jsx'
-import { firstComponent as FC,secondComponent as SC } from './MyExports/firstComponent.jsx'
-import MC from './MyExports/firstComponent.jsx'
-// import { Coloring } from './coloring/Coloring.jsx'
-import StateAndSetState from './coloring/StateAndSetState.jsx'
-// import MyComponent1 from './MyExports/firstComponent.jsx'
 function App() {
-  // const student = {
-  //   rn:'1',
-  //   id:'789'
-  // }
-  // const skills=["html","css","java"]
   return (
     <>
-    <BrowserRouter>
-    <HeaderComponent/>
-      <Routes>
-      <Route path ='/' element = {<ListEmployeeComponent/>}></Route>
-      <Route path ='/employees' element = {<ListEmployeeComponent/>}></Route>
-      <Route path ='/add-employees' element = {<EmployeeComponent/>}></Route>
-      </Routes>
-      <FooterComponent/>
-     </BrowserRouter>
-     {/* <HelloWorld name="krsna"/>
-     <HelloWorld name="Rama"/> */}
-     {/* <Greeting name="krsna"/> */}
-     {/* <FC></FC> */}
-     {/* <SC/> */}
-     {/* <MyComponent/> */}
-     {/* <MC/> */}
-     {/* <MyComponent1/> */}
-     {/* <Coloring 
-        Fn="krsna"
-        Ln="yadav"
-        student={student}
-        data={skills}
-  />
-  <StateAndSetState/> */}
+      <BrowserRouter>
+        <HeaderComponent />
+        <div className="container">
+          <Routes>
+            {/* http://localhost:3000 */}
+            <Route path="/" element={<ListEmployeeComponent />} />
+
+            {/* http://localhost:3000/employees */}
+            <Route path="/employees" element={<ListEmployeeComponent />} />
+
+            {/* http://localhost:3000/add-employee */}
+            <Route path="/add-employee" element={<EmployeeComponent />} />
+
+            {/* http://localhost:3000/edit-employee/:id */}
+            <Route path="/edit-employee/:id" element={<EmployeeComponent />} />
+          </Routes>
+        </div>
+        <FooterComponent />
+      </BrowserRouter>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
